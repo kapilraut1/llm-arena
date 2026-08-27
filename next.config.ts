@@ -8,7 +8,7 @@ import type { NextConfig } from "next";
  * module, the same exemption `docs/coding-standards.md` already grants other
  * `*.config.ts` files.
  */
-const posthogHost = process.env.NEXT_PUBLIC_POSTHOG_HOST ?? "https://us.i.posthog.com";
+const posthogHost = process.env.NEXT_PUBLIC_POSTHOG_HOST ?? "https://eu.i.posthog.com";
 const posthogAssetHost = posthogHost.replace(
   /^https:\/\/([a-z]+)\./,
   "https://$1-assets.",
@@ -29,10 +29,6 @@ const nextConfig: NextConfig = {
       {
         source: "/ingest/:path*",
         destination: `${posthogHost}/:path*`,
-      },
-      {
-        source: "/ingest/decide",
-        destination: `${posthogHost}/decide`,
       },
     ];
   },
