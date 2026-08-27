@@ -560,6 +560,8 @@ Two more gaps closed at the same time, since they were found during the same aud
 
 Feature flags, group analytics, and surveys were all considered and skipped: nothing in this app currently has a tier, an org concept, or a research-tooling need for them.
 
+_Correction, found by an event audit: zero events had ever reached the project._ The reverse-proxy note above claimed the host default was region-aware and EU, but `.env.example` shipped `us.i.posthog.com` and `next.config.ts` used the same US host as its fallback, while the project lives on EU cloud. Anyone copying the example file sent every event to a region where this project's key does not exist, so nothing landed. Three fixes: both host defaults now read `eu.i.posthog.com`; the dead `/ingest/decide` rewrite that sat after the catch-all `/ingest/:path*` (which already matched `/decide`) is dropped; and `/ingest` is excluded from the Clerk matcher in `proxy.ts` so ingestion requests skip auth middleware.
+
 - [x] Reverse proxy for PostHog ingestion (`next.config.ts`)
 - [x] Exception autocapture turned on (`posthog-provider.tsx`)
 - [x] `thread_link_copied` and `public_thread_viewed` events
